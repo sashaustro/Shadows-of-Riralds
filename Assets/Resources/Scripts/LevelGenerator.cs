@@ -17,7 +17,7 @@ public class LevelGenerator : MonoBehaviour
     [Header("Room Placement")]
     [SerializeField] private float roomSpacing = 32f;
     [SerializeField] private float roomSpawnY = 0f;
-    [SerializeField] private float playerSpawnY = 0f;
+    [SerializeField] private float playerSpawnY = 0.5f;
 
     private MapCell[,] map;
     private readonly System.Random rand = new System.Random();
