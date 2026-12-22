@@ -3,7 +3,6 @@ using UnityEngine.AI;
 
 public enum EnemyState
 {
-    Idle,
     Chase,
     Attack,
     Dead
@@ -18,8 +17,6 @@ public abstract class Enemy : MonoBehaviour
     [SerializeField] public float curHealth;
 
     [Header("State Machine & Combat")]
-    [SerializeField] protected float detectionRange = 18f;
-    [SerializeField] protected float loseAggroRange = 24f;
     [SerializeField] protected float attackRange = 2.0f;
     [SerializeField] protected float attackDuration = 0.9f;
     [SerializeField] protected float attackCooldown = 1.2f;
@@ -33,7 +30,7 @@ public abstract class Enemy : MonoBehaviour
     protected NavMeshAgent agent;
     protected Animator animator;
 
-    public EnemyState CurrentState { get; protected set; } = EnemyState.Idle;
+    public EnemyState CurrentState { get; protected set; } = EnemyState.Chase;
 
     private string moveBoolParam;
     private bool hasAttackTrigger;
@@ -50,11 +47,11 @@ public abstract class Enemy : MonoBehaviour
         if (agent != null)
         {
             agent.speed = speed;
-            agent.stoppingDistance = Mathf.Max(0.2f, attackRange * 0.85f);
+            agent.stoppingDistance = Mathf.Max(0.2f, attackRange); //////////////////////////////////////////////////
         }
 
         CacheAnimatorParameters();
-        ChangeState(EnemyState.Idle);
+        ChangeState(EnemyState.Chase);
     }
 
     protected virtual void Update()
@@ -91,10 +88,6 @@ public abstract class Enemy : MonoBehaviour
 
         switch (newState)
         {
-            case EnemyState.Idle:
-                StopAgent(true);
-                SetMoveAnimation(false);
-                break;
 
             case EnemyState.Chase:
                 StopAgent(false);
@@ -131,10 +124,6 @@ public abstract class Enemy : MonoBehaviour
         if (agent != null && agent.isOnNavMesh)
         {
             agent.isStopped = stop;
-            if (stop)
-            {
-                agent.ResetPath();
-            }
         }
     }
 
@@ -198,7 +187,7 @@ public abstract class Enemy : MonoBehaviour
         Destroy(gameObject);
     }
 
-    protected virtual void OnTriggerEnter()
+    protected virtual void OnTriggerEnter(Collider other)
     {
     }
 }

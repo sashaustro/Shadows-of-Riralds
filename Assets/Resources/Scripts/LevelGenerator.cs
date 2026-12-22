@@ -186,8 +186,16 @@ public class LevelGenerator : MonoBehaviour
                 {
                     if ((map[y, x].exits & (map[y, x].exits - 1)) == 0)
                     {
-                        prefab = Resources.Load<GameObject>("Prefabs/Room1_test");
-                        rot = Quaternion.Euler(-90, 0, (float)((-1 * Math.Log(map[y, x].exits, 2.0)) * 90 - 90 - 90));
+                        int roomId = rand.Next(0, 2);
+                        if (roomId == 0)
+                        {
+                            prefab = Resources.Load<GameObject>("Prefabs/Room1_test");
+                        }
+                        else
+                        {
+                            prefab = Resources.Load<GameObject>($"Prefabs/Room1_{roomId}");
+                        }                                                               //це поки для тесту, не чіпай і не задовбуй
+                            rot = Quaternion.Euler(-90, 0, (float)((-1 * Math.Log(map[y, x].exits, 2.0)) * 90 - 90 - 90));
                     }
                     else if ((map[y, x].exits % 3) == 0 && map[y, x].exits != 15)
                     {
@@ -197,7 +205,7 @@ public class LevelGenerator : MonoBehaviour
                     else if ((map[y, x].exits % 5) == 0 && map[y, x].exits != 15)
                     {
                         prefab = Resources.Load<GameObject>("Prefabs/Room22_test");
-                        rot = Quaternion.Euler(0, (float)(map[y, x].exits * 18) - 90, 0);
+                        rot = Quaternion.Euler(-90, 0, (float)(map[y, x].exits * 18) - 90);
                     }
                     else if (map[y, x].exits != 15)
                     {
@@ -228,6 +236,11 @@ public class LevelGenerator : MonoBehaviour
     public void Awake()
     {
         Generate_level();
+    }
+
+    public MapCell[,] getMap()
+    {
+        return map;
     }
 
     public struct MapCell

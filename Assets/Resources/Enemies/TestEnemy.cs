@@ -6,10 +6,8 @@ public class TestEnemy : Enemy
     {
         if (player == null)
         {
-            if (CurrentState != EnemyState.Idle)
-            {
-                ChangeState(EnemyState.Idle);
-            }
+            StopAgent(true);
+            SetMoveAnimation(false);
             return;
         }
 
@@ -17,23 +15,8 @@ public class TestEnemy : Enemy
 
         switch (CurrentState)
         {
-            case EnemyState.Idle:
-                if (distToPlayer <= attackRange && attackCooldownTimer <= 0f)
-                {
-                    ChangeState(EnemyState.Attack);
-                }
-                else if (distToPlayer <= detectionRange)
-                {
-                    ChangeState(EnemyState.Chase);
-                }
-                break;
 
             case EnemyState.Chase:
-                if (distToPlayer > loseAggroRange)
-                {
-                    ChangeState(EnemyState.Idle);
-                    return;
-                }
 
                 if (distToPlayer <= attackRange)
                 {
@@ -54,18 +37,13 @@ public class TestEnemy : Enemy
                 {
                     agent.isStopped = false;
                     agent.SetDestination(player.transform.position);
+                    SetMoveAnimation(true);
                 }
                 else
                 {
-                    FaceTarget(player.transform.position);
-                    transform.position = Vector3.MoveTowards(
-                        transform.position,
-                        new Vector3(player.transform.position.x, transform.position.y, player.transform.position.z),
-                        speed * Time.deltaTime
-                    );
+                    SetMoveAnimation(false);
                 }
 
-                SetMoveAnimation(true);
                 break;
 
             case EnemyState.Attack:
@@ -74,14 +52,7 @@ public class TestEnemy : Enemy
 
                 if (stateTimer >= attackDuration)
                 {
-                    if (distToPlayer <= detectionRange)
-                    {
-                        ChangeState(EnemyState.Chase);
-                    }
-                    else
-                    {
-                        ChangeState(EnemyState.Idle);
-                    }
+                    ChangeState(EnemyState.Chase);
                 }
                 break;
         }
