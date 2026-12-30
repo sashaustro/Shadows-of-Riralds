@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   weaponName: Test
   weaponId: 0
-  weaponType: Melee
-  damage: 0
-  fireSpeed: 0
-  uiSprite: {fileID: 0}
+  weaponType: Range
+  damage: 5
+  fireSpeed: 0.25
   model3D: {fileID: 0}
   attackSound: {fileID: 0}

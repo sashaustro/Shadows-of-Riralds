@@ -1,10 +1,13 @@
 using UnityEngine;
+using UnityEngine.UIElements;
+using static UnityEngine.UI.Image;
 
 public enum PlayerState
 {
     Idle,
     Move,
-    Dash
+    Dash,
+    Attack
 }
 
 [RequireComponent(typeof(CharacterController))]
@@ -44,6 +47,13 @@ public class Player : MonoBehaviour
     [SerializeField] private float groundedGravity = -2f;
     [SerializeField] private float fixedYPosition = 0f;
 
+    [Header("Shooting(Порухаєш, як тобі треба, без мене, я так напишу код - Макс)")]
+    [SerializeField] private WeaponData curWeapon;
+    [SerializeField] private float shootCooldown = 0.25f;
+    [SerializeField] private Transform shootPoint;
+    [SerializeField] private GameObject Bullet;
+    private float nextShootTime;
+
     private CharacterController controller;
     private Animator _anim;
     private UnityEngine.Camera mainCamera;
@@ -61,6 +71,7 @@ public class Player : MonoBehaviour
     public PlayerState CurrentState { get; private set; } = PlayerState.Idle;
     public Vector3 AimPoint { get; private set; }
     public bool HasValidAimPoint { get; private set; }
+
 
     void Start()
     {
@@ -95,6 +106,22 @@ public class Player : MonoBehaviour
         if (aimLine != null && aimLine.enabled != showAimIndicator)
         {
             aimLine.enabled = showAimIndicator;
+        }
+
+        if (Input.GetMouseButtonDown(0) && curWeapon.weaponType == "Range" && Time.time >= nextShootTime)
+        {
+            nextShootTime = Time.time + shootCooldown;
+            Fire();
+        }
+    }
+
+    private void Fire()
+    {
+        Debug.DrawRay(shootPoint.position, shootPoint.forward * 15f, Color.yellow, 2.0f);
+        GameObject bullet = Instantiate(Bullet, shootPoint.position, Quaternion.LookRotation(shootPoint.forward));
+        if (bullet.TryGetComponent<Bullet>(out var bulletComp))
+        {
+            bulletComp.Init(shootPoint.forward, curWeapon.damage);
         }
     }
 
@@ -188,6 +215,15 @@ public class Player : MonoBehaviour
                 _anim.SetFloat("dashX", localDash.x);
                 _anim.SetFloat("dashY", localDash.z);
                 _anim.SetTrigger("dash");
+                break;
+
+            case PlayerState.Attack:
+                _anim.SetBool("isWalk", false);
+                //if (previousState == PlayerState.Dash)
+                //{
+                //    _anim.ResetTrigger("dash");
+                //    _anim.CrossFade("Movement", 0.08f, 0);
+                //}
                 break;
         }
     }

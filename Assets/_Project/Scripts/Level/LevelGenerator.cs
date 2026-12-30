@@ -220,6 +220,10 @@ public class LevelGenerator : MonoBehaviour
 
                     pos = new Vector3(y * roomSpacing, roomSpawnY, x * roomSpacing);
                     Instantiate(prefab, pos, rot);
+                    if (prefab.TryGetComponent<Room>(out var room))
+                    {
+                        room.Init(this);
+                    }
 
                     if (map[y, x].type == "start" && player != null)
                     {

@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Enemy
   - Gate
+  - Bullet
   layers:
   - Default
   - TransparentFX

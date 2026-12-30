@@ -10,10 +10,9 @@ public class WeaponData : ScriptableObject
 
     [Header("Combat Stats")]
     [SerializeField] public float damage = 10f;
-    [SerializeField] public float fireSpeed = 1f;
+    [SerializeField] public float fireSpeed = 0.25f;
 
     [Header("Visuals & Audio")]
-    [SerializeField] public Sprite uiSprite;
     [SerializeField] public GameObject model3D;
     [SerializeField] public AudioClip attackSound;
 }

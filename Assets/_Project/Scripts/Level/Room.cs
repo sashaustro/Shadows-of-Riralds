@@ -8,10 +8,11 @@ public class Room : MonoBehaviour
     private LevelGenerator.MapCell Cell;
     public event Action<Collider> SensorTriggered;
 
-    private void Awake()
+    public void Init(LevelGenerator generator)
     {
+        LevelGenerator = generator;
         LevelGenerator.MapCell[,] map = LevelGenerator.getMap();
-        Cell = map[(int)transform.position.x/32, (int)transform.position.z / 32];
+        Cell = map[(int)transform.position.x / 32, (int)transform.position.z / 32];
     }
 
     public void PlayerEntered(Collider other)

@@ -1118,7 +1118,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7405b385428f4c149ada64069475eff4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TestEnemy
-  health: 100
+  health: 5
   speed: 3.5
   attack: 10
   curHealth: 0
